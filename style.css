@@ -1,0 +1,31 @@
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080611;color:#fff;font-family:Arial,sans-serif}button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}img{user-select:none;-webkit-user-drag:none}.pantalla{position:fixed;inset:0;width:100%;height:100dvh;display:none;overflow:hidden}.pantalla.activa{display:block}.inicio{background:#080611}.fondo-inicio{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}.titulo{position:absolute;top:5%;left:50%;transform:translateX(-50%);width:82%;max-width:420px;height:auto;filter:drop-shadow(0 5px 12px #000a)}.play,.pregunta,.volver-niveles,.cerrar-ayuda{position:absolute;border:0;padding:0;background:transparent}.play{left:50%;bottom:12%;width:115px;height:115px;transform:translateX(-50%);animation:pulso 1.8s infinite}.play img,.pregunta img,.volver-niveles img{width:100%;height:100%;object-fit:contain}@keyframes pulso{50%{transform:translateX(-50%) scale(1.08)}}.pregunta{left:5%;bottom:5%;width:65px;height:65px;filter:drop-shadow(0 0 10px #ffae27)}.niveles{background:#080611}.contenedor-niveles{position:relative;width:100%;height:100%;max-width:520px;margin:auto}.imagen-niveles{display:block;width:100%;height:100%;object-fit:fill}.nivel1-completado,.seleccionar-nivel2,.nivel3-bloqueado{position:absolute;left:15%;width:70%;height:20%;display:flex;align-items:center;justify-content:center;border-radius:15px;text-align:center}.nivel1-completado{top:21%;background:rgba(5,9,18,.58);border:2px solid #8de2a280}.nivel1-completado span{font-size:clamp(14px,4vw,20px);font-weight:1000;color:#b9ffb9;text-shadow:0 3px 6px #000,0 0 12px #14842c}.seleccionar-nivel2{top:44%;z-index:3;background:rgba(12,46,43,.20);border:2px solid #ffe4a3;box-shadow:0 0 16px #ffcb5580,inset 0 0 18px #ffce5540;animation:brilloNivel 1.7s ease-in-out infinite}.seleccionar-nivel2 span{font-size:clamp(13px,3.8vw,19px);font-weight:900;color:#fff5cf;text-shadow:0 2px 5px #000,0 0 8px #000;background:#174e4dcc;padding:8px 12px;border-radius:12px}@keyframes brilloNivel{50%{box-shadow:0 0 28px #ffd36acc,inset 0 0 25px #ffce5570}}.nivel3-bloqueado{top:67%;background:rgba(0,0,0,.62)}.nivel3-bloqueado span{font-weight:900;font-size:clamp(12px,3.5vw,17px);color:#eee;text-shadow:0 2px 4px #000}.volver-niveles{top:2%;left:3%;width:72px;height:72px;z-index:5}.ayuda{background:#000e}.ayuda.activa{display:flex;align-items:center;justify-content:center}.contenedor-ayuda{position:relative;width:min(96vw,450px);max-height:94dvh;aspect-ratio:1129/1349}.contenedor-ayuda img{width:100%;height:100%;object-fit:contain}.cerrar-ayuda{left:23%;bottom:3%;width:54%;height:15%}.navidad{background:#111a39}.navidad iframe{display:block;border:0;width:100%;height:100%;height:100dvh}@media(max-height:580px){.nivel1-completado{top:19%}.seleccionar-nivel2{top:43%}.nivel3-bloqueado{top:67%}.play{bottom:9%}}
+
+.boton-biblioteca{position:absolute;right:5%;bottom:5%;width:clamp(62px,18vw,90px);height:clamp(62px,18vw,90px);border:0;padding:0;background:transparent;filter:drop-shadow(0 0 10px #b365ff);z-index:4}
+.boton-biblioteca img{width:100%;height:100%;object-fit:contain}
+.biblioteca{background:radial-gradient(circle at center,#48236b,#0b0920);text-align:center}
+.biblioteca-contenido{width:min(88vw,390px);margin:15dvh auto 0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.biblioteca-contenido img{width:120px;max-height:25dvh;object-fit:contain}
+.biblioteca-contenido p{line-height:1.5}
+.biblioteca-contenido button{border:2px solid #e6b6ff;border-radius:15px;padding:12px 20px;background:#542178;color:white;font-weight:900}
+
+/* Precarga real: evita que comience la partida antes de decodificar fondos y casas */
+.carga-navidad{background:radial-gradient(circle at 50% 35%,#233e75 0%,#0b1535 65%,#050c20 100%);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center}
+.carga-navidad.activa{display:flex}
+.carga-titulo{width:min(88vw,390px);max-height:21dvh;object-fit:contain;filter:drop-shadow(0 6px 14px #0009)}
+.carga-circulo{width:min(55vw,240px);aspect-ratio:1;display:grid;place-items:center;margin:1dvh 0}
+.carga-aro{width:100%;height:100%;object-fit:contain;animation:giroCarga 3.2s linear infinite;transform-origin:center center}
+@keyframes giroCarga{to{transform:rotate(360deg)}}
+.carga-texto{width:min(72vw,320px);max-height:12dvh;object-fit:contain;animation:latidoCarga 1.4s ease-in-out infinite}
+@keyframes latidoCarga{50%{opacity:.6;transform:scale(.98)}}
+#cargaEstado{max-width:90%;font-size:13px;color:#fff1c6;text-shadow:0 2px 4px #000;line-height:1.5;overflow-wrap:anywhere}
+.reintentar-carga{border:2px solid #ffdb76;border-radius:14px;padding:12px 20px;background:#b82932;color:white;font-weight:900}
+.reintentar-carga[hidden]{display:none}
+
+/* La imagen Niveles.png ya contiene los carteles. Solo una zona táctil invisible. */
+.nivel1-completado,.nivel3-bloqueado{display:none!important}
+.seleccionar-nivel2,.seleccionar-nivel2:hover,.seleccionar-nivel2:active{
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ animation:none!important;border-radius:0!important;outline-offset:-3px;
+ color:transparent!important;opacity:1!important;
+}
+.seleccionar-nivel2 span{display:none!important}
